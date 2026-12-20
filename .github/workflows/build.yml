@@ -1,0 +1,26 @@
+name: Build WinLocker
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Setup MSVC
+      uses: ilammy/msvc-dev-cmd@v1
+
+    - name: Build
+      run: cl /std:c++17 /EHsc locker_ultra.cpp /Fe:locker_ultra.exe user32.lib gdi32.lib advapi32.lib crypt32.lib
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: locker_ultra
+        path: locker_ultra.exe
